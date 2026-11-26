@@ -329,23 +329,8 @@ document.addEventListener('DOMContentLoaded', () => {
         (data.activities || []).forEach(a => {
             if (a.name === 'Spotify' && a.type === 2) return;
 
-            // ひとこと（カスタムステータス）は 絵文字と文だけ
-            if (a.type === 4) {
-                const e = a.emoji;
-                const txt = [(e && !e.id) ? e.name : '', a.state].filter(Boolean).join(' ');
-                if (!txt) return;
-                acts.push({
-                    kind: 'custom',
-                    label: 'ひとこと',
-                    name: txt,
-                    detail: '',
-                    img: (e && e.id)
-                        ? 'https://cdn.discordapp.com/emojis/' + e.id + (e.animated ? '.gif' : '.png') + '?size=96'
-                        : null,
-                    start: null
-                });
-                return;
-            }
+            // ひとこと（カスタムステータス）は 出さない
+            if (a.type === 4) return;
 
             const label = ACT_LABEL[a.type];
             if (!label) return;
